@@ -1,0 +1,104 @@
+{
+  "appId": "com.enkisomer.camunda-modeler-custom",
+  "productName": "BE-Camunda Modeler",
+  "files": [
+    {
+      "filter": [
+        "**",
+        "!**/__tests__",
+        "!test",
+        "!dev.js"
+      ]
+    }
+  ],
+  "extraResources": [
+    {
+      "from": "resources/sop-server",
+      "to": "sop-server",
+      "filter": [
+        "**/*"
+      ]
+    }
+  ],
+  "afterPack": "./tasks/after-pack.js",
+  "afterSign": "./tasks/after-sign.mjs",
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "enki-somer",
+    "repo": "be-camunda",
+    "releaseType": "release",
+    "private": true
+  },
+  "linux": {
+    "category": "Development",
+    "target": [
+      {
+        "target": "tar.gz",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "mac": {
+    "hardenedRuntime": true,
+    "entitlements": "./build/entitlements.mac.inherit.plist",
+    "target": [
+      {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      },
+      {
+        "target": "zip",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      }
+    ]
+  },
+  "fileAssociations": [
+    {
+      "ext": "bpmn",
+      "name": "CamundaModeler.BPMN",
+      "description": "BPMN file",
+      "role": "Editor",
+      "mimeType": "application/bpmn"
+    },
+    {
+      "ext": "dmn",
+      "name": "CamundaModeler.DMN",
+      "description": "DMN file",
+      "role": "Editor",
+      "mimeType": "application/dmn"
+    },
+    {
+      "ext": "form",
+      "name": "CamundaModeler.FORM",
+      "description": "FORM file",
+      "role": "Editor",
+      "mimeType": "application/camunda-form"
+    },
+    {
+      "ext": "rpa",
+      "name": "CamundaModeler.RPA",
+      "description": "RPA file",
+      "role": "Editor",
+      "mimeType": "application/rpa"
+    }
+  ],
+  "npmArgs": "--workspaces=false"
+}
